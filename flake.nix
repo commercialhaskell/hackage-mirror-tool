@@ -32,13 +32,25 @@
               (hself.callCabal2nix name "${amazonkaSrc pkgs}/${subdir}" args);
           in {
             amazonka = amazonkaPkg "amazonka" "lib/amazonka" {};
-            amazonka-core = amazonkaPkg "amazonka-core" "lib/amazonka-core" {
-              # The set's default crypton is below amazonka-core's lower bound.
-              crypton = hself.crypton_1_1_2;
-            };
+            amazonka-core = amazonkaPkg "amazonka-core" "lib/amazonka-core" {};
             amazonka-s3 = amazonkaPkg "amazonka-s3" "lib/services/amazonka-s3" {};
             amazonka-sso = amazonkaPkg "amazonka-sso" "lib/services/amazonka-sso" {};
             amazonka-sts = amazonkaPkg "amazonka-sts" "lib/services/amazonka-sts" {};
+
+            # amazonka-core needs crypton's ram-based ByteArray API, so the
+            # whole crypton/TLS stack moves to its ram-based releases.
+            crypton = hself.crypton_1_1_2;
+            crypton-x509 = hself.crypton-x509_1_9_0;
+            crypton-x509-store = hself.crypton-x509-store_1_9_0;
+            crypton-x509-system = hself.crypton-x509-system_1_9_0;
+            crypton-x509-validation = hself.crypton-x509-validation_1_9_0;
+            crypton-connection = hself.crypton-connection_0_4_6;
+            tls = hself.tls_2_4_1;
+            hpke = hself.hpke_0_1_0;
+            http-client-tls = hself.http-client-tls_0_4_0;
+            # Its tests download test vectors, which the build sandbox forbids.
+            mlkem = pkgs.haskell.lib.compose.dontCheck
+              (pkgs.haskell.lib.compose.markUnbroken hsuper.mlkem);
             hackage-mirror-tool = hself.callCabal2nix "hackage-mirror-tool" ./. {};
           };
       in final: prev: {
