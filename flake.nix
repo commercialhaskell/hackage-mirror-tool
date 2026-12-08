@@ -39,9 +39,7 @@
             amazonka-s3 = amazonkaPkg "amazonka-s3" "lib/services/amazonka-s3" {};
             amazonka-sso = amazonkaPkg "amazonka-sso" "lib/services/amazonka-sso" {};
             amazonka-sts = amazonkaPkg "amazonka-sts" "lib/services/amazonka-sts" {};
-            # The cabal bounds predate this package set.
-            hackage-mirror-tool = pkgs.haskell.lib.doJailbreak
-              (hself.callCabal2nix "hackage-mirror-tool" ./. {});
+            hackage-mirror-tool = hself.callCabal2nix "hackage-mirror-tool" ./. {};
           };
       in final: prev: {
         myHaskellPackages = prev.haskellPackages.override {
