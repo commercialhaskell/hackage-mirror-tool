@@ -9,7 +9,7 @@ maintainer:          hvr@gnu.org
 bug-reports:         https://github.com/hvr/hackage-mirror-tool/issues
 category:            Network
 extra-source-files:  ChangeLog.md
-tested-with:         GHC==9.6.7 || ==9.10.3
+tested-with:         GHC==9.10.3
 
 synopsis:            Alternative Hackage mirroring tool
 description:
