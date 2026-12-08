@@ -1,10 +1,13 @@
 packages: .
 
--- Pre release version of amazonka-core that supports R2.
+-- Amazonka 2.1 release candidate 1 (2026-11-30).
+-- See https://github.com/brendanhay/amazonka/discussions/1081
 source-repository-package
     type: git
     location: https://github.com/brendanhay/amazonka
-    tag: 85e0289f8dc23c54b00f7f1a09845be7e032a1eb
-    subdir: lib/amazonka-core
-
-allow-older: hackage-mirror-tool:amazonka
+    tag: b46f66d53d1d6d40c94a68b9fab2d45fa9093062
+    subdir: lib/amazonka
+            lib/amazonka-core
+            lib/services/amazonka-s3
+            lib/services/amazonka-sso
+            lib/services/amazonka-sts

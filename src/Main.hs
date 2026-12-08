@@ -28,7 +28,6 @@ import           Control.Exception
 import           Control.Monad
 import qualified Data.ByteString          as BS
 import qualified Data.ByteString.Short    as BSS
-import           Data.Foldable            (sequenceA_)
 import qualified Data.HashMap.Strict      as HM
 import           Data.String
 import qualified Data.Text                as T
