@@ -3,4 +3,5 @@
 /dist-newstyle/
 /dist/
 /index-cache/
+.stack-work/
 /.ghc.environment.*
